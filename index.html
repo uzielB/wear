@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUDA WEAR | Prototipo de Tienda</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#/inicio" class="logo">
+                <img src="assets/logo.jpg" alt="CRUDA Logo" class="logo-img">
+                CRUDA <span class="logo-light">WEAR</span>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav-list">
+                    <!-- Tienda Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="#/tienda" class="nav-link">Tienda <i data-lucide="chevron-down" class="nav-icon"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#/tienda?cat=playeras">Playeras</a></li>
+                            <li><a href="#/tienda?cat=hoodies">Hoodies / Sudaderas</a></li>
+                            <li><a href="#/tienda?cat=pantalones">Pantalones</a></li>
+                            <li><a href="#/tienda?cat=accesorios">Accesorios</a></li>
+                        </ul>
+                    </li>
+                    <!-- Explorar Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="#/lookbook" class="nav-link">Explorar <i data-lucide="chevron-down" class="nav-icon"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#/lookbook">Lookbook</a></li>
+                            <li><a href="#/sobre-nosotros">Sobre Nosotros</a></li>
+                        </ul>
+                    </li>
+                    <!-- Ayuda Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="#/contacto" class="nav-link">Ayuda <i data-lucide="chevron-down" class="nav-icon"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#/contacto">Contacto</a></li>
+                            <li><a href="#/tallas">Guía de Tallas</a></li>
+                            <li><a href="#/envios">Envíos y Devoluciones</a></li>
+                        </ul>
+                    </li>
+                    <!-- Usuario Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="#/cuenta" class="nav-link">Usuario <i data-lucide="chevron-down" class="nav-icon"></i></a>
+                        <ul class="dropdown-menu">
+                            <li class="guest-only"><a href="#/auth">Iniciar Sesión</a></li>
+                            <li class="user-only" style="display: none;"><a href="#/cuenta">Mi Cuenta</a></li>
+                            <li><a href="#/carrito">Mi Carrito</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <!-- User Action Profile Icon -->
+                <a href="#/cuenta" class="action-btn" id="profile-btn" title="Mi Cuenta">
+                    <i data-lucide="user"></i>
+                </a>
+                <!-- Cart Icon Button -->
+                <button class="action-btn cart-btn" id="open-cart-btn" title="Abrir Carrito">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <!-- Mobile Menu Button -->
+                <button class="action-btn mobile-menu-btn" id="mobile-menu-toggle">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div class="mobile-nav" id="mobile-nav-panel">
+            <div class="mobile-nav-container">
+                <div class="mobile-nav-group">
+                    <div class="mobile-nav-title">Tienda</div>
+                    <a href="#/tienda?cat=playeras" class="mobile-nav-link">Playeras</a>
+                    <a href="#/tienda?cat=hoodies" class="mobile-nav-link">Hoodies / Sudaderas</a>
+                    <a href="#/tienda?cat=pantalones" class="mobile-nav-link">Pantalones</a>
+                    <a href="#/tienda?cat=accesorios" class="mobile-nav-link">Accesorios</a>
+                </div>
+                <div class="mobile-nav-group">
+                    <div class="mobile-nav-title">Explorar</div>
+                    <a href="#/lookbook" class="mobile-nav-link">Lookbook</a>
+                    <a href="#/sobre-nosotros" class="mobile-nav-link">Sobre Nosotros</a>
+                </div>
+                <div class="mobile-nav-group">
+                    <div class="mobile-nav-title">Ayuda</div>
+                    <a href="#/contacto" class="mobile-nav-link">Contacto</a>
+                    <a href="#/tallas" class="mobile-nav-link">Guía de Tallas</a>
+                    <a href="#/envios" class="mobile-nav-link">Envíos y Devoluciones</a>
+                </div>
+                <div class="mobile-nav-group">
+                    <div class="mobile-nav-title">Usuario</div>
+                    <a href="#/auth" class="mobile-nav-link guest-only">Iniciar Sesión</a>
+                    <a href="#/cuenta" class="mobile-nav-link user-only" style="display: none;">Mi Cuenta</a>
+                    <a href="#/carrito" class="mobile-nav-link">Carrito (<span id="mobile-cart-count">0</span>)</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-content" class="main-content">
+        <!-- Rendered dynamically via app.js -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#/inicio" class="logo">
+                    <img src="assets/logo.jpg" alt="CRUDA Logo" class="logo-img">
+                    CRUDA <span class="logo-light">WEAR</span>
+                </a>
+                <p class="footer-desc">Redefiniendo el streetwear con siluetas crudas e industriales y calidad inquebrantable.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="social-link"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="social-link"><i data-lucide="facebook"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="#/tienda?cat=playeras">Playeras</a></li>
+                    <li><a href="#/tienda?cat=hoodies">Hoodies / Sudaderas</a></li>
+                    <li><a href="#/tienda?cat=pantalones">Pantalones</a></li>
+                    <li><a href="#/tienda?cat=accesorios">Accesorios</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Explorar</h4>
+                <ul>
+                    <li><a href="#/lookbook">Lookbook</a></li>
+                    <li><a href="#/sobre-nosotros">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Ayuda</h4>
+                <ul>
+                    <li><a href="#/contacto">Contacto</a></li>
+                    <li><a href="#/tallas">Guía de Tallas</a></li>
+                    <li><a href="#/envios">Envíos y Devoluciones</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CRUDA WEAR. Diseñado como prototipo premium.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Drawer (Off-canvas) -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>Tu Carrito</h3>
+            <button class="close-drawer-btn" id="close-cart-btn">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="cart-drawer-content" id="cart-items-container">
+            <!-- Items rendered via app.js -->
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-summary-row">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00 MXN</span>
+            </div>
+            <div class="cart-summary-row">
+                <span>Envío:</span>
+                <span id="cart-shipping" class="text-accent">Gratis</span>
+            </div>
+            <div class="cart-summary-row total-row">
+                <span>Total:</span>
+                <span id="cart-total">$0.00 MXN</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <!-- Main JavaScript App -->
+    <script src="app.js"></script>
+</body>
+</html>
